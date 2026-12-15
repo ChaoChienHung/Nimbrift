@@ -2,6 +2,12 @@
 
 Nimbrift（Python 3.10+、Paramiko、PySide6 Essentials、PyInstaller）的根指引與**全 repo 不可退化契約**。術語、專案結構、日常工作流程，以及唯一完整的文件分工表在 [README.md](README.md)；`docs/` 分類與功能導覽在 [docs/README.md](docs/README.md)。
 
+## Related
+
+- `README.md`：術語、Repository Map、日常工作流與文件分工表。
+- `docs/`：規格、契約、流程、指南與技術現況；從 `docs/README.md` 進入。
+- `skills/`：可攜任務流程（目前沒有）；依下方「文件與 Skills」的方式檢查。
+
 ## 指令（Commands）
 
 先跑最小相關檢查；交接或跨模組修改前跑完整測試：
@@ -16,7 +22,7 @@ python scripts/build_app.py                     # macOS：先測試再打包 dis
 
 ### 一律（Always）
 
-- 修改前讀 `README.md`（術語、專案結構、文件分工）與 `docs/README.md`；接手工作時先看 `HANDOFF.md` 與 `git status --short`。
+- **先從索引進入（無條件）**：任何非瑣碎任務開始前，先做「文件與 Skills」的兩步（`docs/README.md` 路由、`skills/` 觸發條件），並讀 `README.md`（術語、Repository Map、文件分工）。接手工作時讀 `HANDOFF.md` 並核對 `git status --short`。
 - 修改傳輸核心、CLI 或 GUI 前讀 [docs/specs/system-spec.md](docs/specs/system-spec.md)，維持既有分層。
 - 編輯任何文件時讀前後文，避免矛盾、重複或局部補丁。
 - 交付前檢查 diff、相關測試與使用者可見行為；回報已驗證與未驗證的部分（目前測試不連真實 SSH 主機）。
@@ -34,9 +40,14 @@ python scripts/build_app.py                     # macOS：先測試再打包 dis
 - 把 `TODO.md` 或 `REVIEW.md` 中未指派的項目當成要接續的進行中工作。
 - 讓 CLI 或 GUI 直接呼叫 Paramiko，或讓傳輸核心依賴 Qt。
 
-## 文件（Documentation & Skills）
+## 文件與 Skills（Documentation & Skills）
 
-`docs/` 目前包含規格（`specs/`）、設計理由（`design/`）、技術說明（`tech/`）、使用指南（`guide/`）與 repo 專屬流程（`workflows/`）。修改前用 `docs/README.md` 找到相關文件。本 repo 沒有 `skills/`。
+本文件不放「任務 → 文件」的路由：路由集中在一處，才能持續增加而不讓本文件膨脹。沒有 Agent 會自動載入這兩個資料夾，所以任何非瑣碎任務開始前：
+
+1. **`docs/`**：讀 `docs/README.md`，並打開它為這個任務指向的每份文件。新增路由時改 `docs/README.md`，不改本文件。
+2. **`skills/`**：本 repo 目前沒有。新增後用 `grep -H '^description:' skills/*/SKILL.md` 列出觸發條件；描述中的 `Use when ...` 符合任務時，完整讀該 `SKILL.md` 並照做。
+
+本 repo 專屬流程放 `docs/workflows/`；可攜、自足的流程放 `skills/`（放置規則見 `docs/README.md`）。
 
 ## 全 repo 不可退化契約（Repo-wide non-regression invariants）
 
