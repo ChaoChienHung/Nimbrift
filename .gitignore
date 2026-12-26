@@ -6,3 +6,6 @@ __pycache__/
 build/
 dist/
 .DS_Store
+
+# Private or machine-only notes
+/docs/local/
